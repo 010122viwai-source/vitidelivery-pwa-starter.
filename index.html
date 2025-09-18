@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0ea5e9" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="icons/icon-192.png" />
+    <title>Viti Delivery – PWA Starter</title>
+    <style>
+      :root { --bg:#0b1220; --card:#111827; --text:#e5e7eb; --muted:#94a3b8; --accent:#0ea5e9; }
+      *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--text);font:16px/1.4 system-ui, -apple-system, Segoe UI, Roboto} 
+      header{display:flex;gap:12px;align-items:center;padding:16px;border-bottom:1px solid #1f2937;background:#0b1324;position:sticky;top:0}
+      header h1{font-size:18px;margin:0} .pill{padding:2px 8px;border:1px solid #334155;border-radius:999px;color:var(--muted);font-size:12px}
+      main{max-width:980px;margin:0 auto;padding:16px;display:grid;gap:16px}
+      .card{background:var(--card);border:1px solid #1f2937;border-radius:16px;padding:16px;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+      .row{display:grid;grid-template-columns:1fr 1fr;gap:12px} @media(max-width:800px){.row{grid-template-columns:1fr}}
+      label{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}
+      input, textarea, select{width:100%;padding:10px 12px;border-radius:10px;border:1px solid #334155;background:#0b1324;color:#e5e7eb}
+      button{border:0;background:var(--accent);color:white;padding:10px 14px;border-radius:12px;font-weight:600;cursor:pointer}
+      .muted{color:var(--muted)} .space{height:6px}
+      .flex{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+      .right{margin-left:auto}
+      .badge{font-size:12px;padding:2px 8px;border-radius:999px;border:1px solid #334155;color:#cbd5e1}
+      .ok{border-color:#10b981;color:#10b981}
+      .warn{border-color:#f59e0b;color:#f59e0b}
+      .danger{border-color:#ef4444;color:#ef4444}
+      .mono{font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace}
+      .title{font-size:18px;font-weight:700}
+      .subtitle{font-size:13px;color:var(--muted)}
+      .grid2{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:end}
+      .hidden{display:none}
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="pill">Viti Delivery</div>
+      <h1>PWA Starter</h1>
+      <span class="right pill" id="installStatus">PWA: <span id="pwaState">—</span></span>
+    </header>
+    <main>
+      <section class="card">
+        <div class="grid2">
+          <div>
+            <div class="title" id="t_settings_title">Ajustes de credenciales</div>
+            <div class="subtitle" id="t_settings_subtitle">Demo: se guardan en localStorage. En producción van en el servidor.</div>
+          </div>
+          <div class="flex">
+            <label for="lang" class="hidden">Idioma</label>
+            <select id="lang">
+              <option value="es">Español</option>
+              <option value="en">English</option>
+            </select>
+            <button id="saveBtn">Guardar</button>
+          </div>
+        </div>
+        <div class="space"></div>
+        <div class="row">
+          <div>
+            <label id="t_settings_google">Google Maps API Key (Places/Directions)</label>
+            <input id="GOOGLE_API_KEY" placeholder="AIza..." />
+          </div>
+          <div>
+            <label id="t_settings_mapbox">Mapbox Access Token</label>
+            <input id="MAPBOX_TOKEN" placeholder="pk.eyJ..." />
+          </div>
+          <div>
+            <label id="t_settings_stripe">Stripe Publishable Key</label>
+            <input id="STRIPE_PUBLISHABLE_KEY" placeholder="pk_test_.../pk_live_..." />
+          </div>
+          <div>
+            <label id="t_settings_backend">Backend Base URL</label>
+            <input id="BACKEND_BASE_URL" placeholder="https://api.tu-dominio.com" />
+          </div>
+          <div>
+            <label id="t_settings_impact">Impact Partner ID (opcional, afiliados)</label>
+            <input id="IMPACT_PARTNER_ID" placeholder="e.g. 1234567" />
+          </div>
+        </div>
+        <div class="space"></div>
+        <div class="subtitle" id="t_settings_warning">Nunca pongas secret keys en el cliente.</div>
+      </section>
+
+      <section class="card">
+        <div class="flex">
+          <div>
+            <div class="title" id="t_payments_title">Pagos – Stripe</div>
+            <div class="subtitle" id="t_payments_sub">Checkout real con tu backend o prueba en modo test.</div>
+          </div>
+          <span class="right badge" id="paidBadge">Pendiente</span>
+        </div>
+        <div class="space"></div>
+        <div class="row">
+          <div>
+            <label>Total</label>
+            <input id="amount" type="number" min="1" step="1" value="50" />
+            <div class="subtitle" id="breakdown"></div>
+          </div>
+          <div class="flex" style="align-items:flex-end">
+            <button id="testPayBtn">Pagar ahora (test)</button>
+            <button id="checkoutBtn" style="background:#22c55e">Checkout real</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="title">Apple/Android – Instalar como App</div>
+        <div class="subtitle">
+          En iPhone (Safari): compartir → Añadir a pantalla de inicio. En Android (Chrome): menú ⋮ → Añadir a pantalla de inicio.
+        </div>
+        <div class="space"></div>
+        <div class="mono muted">URL actual: <span id="curUrl"></span></div>
+      </section>
+    </main>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
